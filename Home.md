@@ -1,2 +1,5 @@
-Welcome to the NSSA-322-Grp8 wiki!
+pfSense Login:
+Username: admin 
+Password: group8@dubai
+***
 
