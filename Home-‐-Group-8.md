@@ -13,14 +13,13 @@ Password:
 ***
 Windows Server 2025:
 
-login:
-username: administrator
+Username: administrator
 
-password: student 
+Password: student 
 
-Name: G8-WINSERV
+Hostname: G8-WINSERV
 
-Forrest Name for Active Directory: ad.group8.test
+Forrest Name for AD: ad.group8.test
 
 NetBIOS domain name: GROUP8AD
 ***
