@@ -23,4 +23,8 @@ Option 006 initially directs both networks to Windows DNS.
 Option 015 initially uses ad.group8.test.
 
 The Linux DNS settings will change after deploying IdM.
+
+DHCPDNS username: svc_dhcpdns
+
+DHCPDNS password: group8@dubai
 ***
