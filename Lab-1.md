@@ -1,6 +1,6 @@
 Attach image of Architecture.
 
-## Activity 2
+## Activity 0
 
 Screenshots:
 1. pfSense GUI System Information
