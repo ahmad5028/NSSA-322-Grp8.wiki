@@ -22,4 +22,7 @@ Hostname: G8-WINSERV
 Forrest Name for AD: ad.group8.test
 
 NetBIOS domain name: GROUP8AD
+
+DHCP DNS update account
+password: group8@admin
 ***
