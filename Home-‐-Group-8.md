@@ -29,7 +29,10 @@ password: group8@admin
 RHEL 9.5:
 
 Static IP: 192.168.20.10/24
+
 FQDN: idm1.idm.group8.test
+
 Gateway: 192.168.20.1
+
 ***
 
