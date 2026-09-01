@@ -34,5 +34,7 @@ FQDN: idm1.idm.group8.test
 
 Gateway: 192.168.20.1
 
+IPA-Server Directory Manager password: group8@dubai
+
 ***
 
