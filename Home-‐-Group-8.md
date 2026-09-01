@@ -36,5 +36,11 @@ Gateway: 192.168.20.1
 
 IPA-Server Directory Manager password: group8@dubai
 
+IPA Admin password: group8@admin
+
+Reverse Zone Name: 20.192.168.in-addr.arpa
+
+NetBIOS name: GROUP8IDM
+
 ***
 
