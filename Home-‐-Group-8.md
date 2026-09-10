@@ -42,5 +42,9 @@ Reverse Zone Name: 20.168.192.in-addr.arpa
 
 NetBIOS name: GROUP8IDM
 
+IDM user username: idmuser8
+
+IDM user password: student@123
+
 ***
 
