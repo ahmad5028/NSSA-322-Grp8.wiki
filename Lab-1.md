@@ -1,4 +1,4 @@
-!<img width="2076" height="800" alt="image" src="https://github.com/user-attachments/assets/109dff33-3b5a-4c59-a6ee-dfd6a5b23c32" />
+<img width="2076" height="700" alt="image" src="https://github.com/user-attachments/assets/109dff33-3b5a-4c59-a6ee-dfd6a5b23c32" />
 
 # Activity 0
 
