@@ -17,9 +17,9 @@ DNS forwarders | 8.8.8.8, 8.8.4.4
 
 ## IdM Installation
 ### Settings:
-Hostname: idm1.idm.group8.test
-Domain: idm.group8.test
-Realm: IDM.GROUP8.TEST
-Integrated DNS: enabled
-Reverse DNS zone: 20.168.192.in-addr.arpa
-DNS forwarders: 8.8.8.8 and 8.8.4.4
+> Hostname: idm1.idm.group8.test
+> Domain: idm.group8.test
+> Realm: IDM.GROUP8.TEST
+> Integrated DNS: enabled
+> Reverse DNS zone: 20.168.192.in-addr.arpa
+> DNS forwarders: 8.8.8.8 and 8.8.4.4
