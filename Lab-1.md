@@ -58,12 +58,12 @@ LINUX/OPT1 | vmx2 | 192.168.20.1/24 | Linux gateway
 The WAN interface received an address from the RLES network. During configuration, the observed address was 192.168.204.114/20, although this address may change because it is assigned through DHCP.
 
 
-# Put image 1 here 
+### Screenshot 1: pfSense interface summary
 
-Figure 1. pfSense interface configuration showing the external WAN interface and the separate Windows and Linux gateway addresses.
-##Screenshot 1: pfSense interface summary
+<img width="1559" height="646" alt="image" src="https://github.com/user-attachments/assets/b6e1ae30-dd99-4708-b748-96502af40e55" />
 
-***
+
+> <i>Figure 1. pfSense interface configuration showing the external WAN interface and the separate Windows and Linux gateway addresses.</i>
 
 ## DNS Configuration
 
@@ -90,30 +90,11 @@ The Windows Server A record was:
 
 > g8-winserv.ad.group8.test → 192.168.10.10
 
-Dynamic DNS updates were enabled so DHCP clients could be registered automatically. The DHCP server used the dedicated account:
-
-> GROUP8AD\svc_dhcpdns
-
-The DHCP update setting was changed from updating only on client request to always registering the required DNS records.
-
-The Windows client record was also confirmed in the ad.group8.test zone after its DHCP lease was renewed.
-
-The IdM-integrated idm.group8.test zone and bidirectional conditional forwarding were configured later during Activities 1 and 2.
-
-***
+Secure dynamic DNS updates were configured so the Windows DHCP server could automatically register client records in `ad.group8.test`. The dedicated account `GROUP8AD\svc_dhcpdns` was used for these updates. After the Windows client renewed its DHCP lease, its DNS record appeared successfully in the zone.
 
 ## DHCP Configuration
 
 Windows Server was authorized in Active Directory as the DHCP server.
-
-Authorization was verified using:
-
-Get-DhcpServerInDC
-
-The output identified:
-
-> IP address: 192.168.10.10
-> DNS name: g8-winserv.ad.group8.test
 
 Two active IPv4 scopes were created.
 
@@ -138,22 +119,19 @@ Option | Purpose | Final Value
 006 | DNS server | 192.168.20.10
 015 | DNS suffix | idm.group8.test
 
-Before IdM was installed, the Linux scope temporarily used 192.168.10.10 and ad.group8.test. After the IdM server was available, the scope was updated to use IdM DNS and the IdM domain suffix.
-
 The dynamic pools began at .100, leaving lower addresses available for gateways, servers and future reservations.
 
 The main servers used static addresses outside the DHCP pools:
 
 > Windows Server: 192.168.10.10
+
 > IdM Server:     192.168.20.10
 
-No current infrastructure server depended on a DHCP reservation because the key servers were configured statically. The unused address space below .100 was retained for future static systems or reservations.
+### Screenshot 2: DHCP scopes and options
 
-## Screenshot 2: DHCP scopes and options
+<img width="1600" height="799" alt="image" src="https://github.com/user-attachments/assets/a0ff0bb2-e02a-47e8-a69f-178c44ac014a" />
 
-# Put image 2 here 
-
-Figure 2. Authorized Windows DHCP server showing the active Windows and Linux scopes and their router, DNS server and domain-name options.
+> <i>Figure 2. Authorized Windows DHCP server showing the active Windows and Linux scopes and their router, DNS server and domain-name options.</i>
 
 ***
 
