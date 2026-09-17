@@ -63,3 +63,4 @@ Connectivity and DNS were tested using:
 The Windows client’s A record was then confirmed in Windows DNS.
 
 ***
+## Rocky Linux Client Verification
