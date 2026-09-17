@@ -1,4 +1,4 @@
-Attach image of Architecture.
+!<img width="2076" height="1164" alt="image" src="https://github.com/user-attachments/assets/109dff33-3b5a-4c59-a6ee-dfd6a5b23c32" />
 
 # Activity 0
 
