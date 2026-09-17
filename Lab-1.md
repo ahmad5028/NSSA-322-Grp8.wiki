@@ -47,7 +47,7 @@ Windows network | 192.168.10.0/24 | 192.168.10.1
 Linux network | 192.168.20.0/24 | 192.168.20.1
 
 ## pfSense Configuration
-pfSense was configured with three interfaces:
+
 
 Interface | Adapter | Address | Purpose
 -- | -- | -- | --
@@ -57,7 +57,6 @@ LINUX/OPT1 | vmx2 | 192.168.20.1/24 | Linux gateway
 
 The WAN interface received an address from the RLES network. During configuration, the observed address was 192.168.204.114/20, although this address may change because it is assigned through DHCP.
 
-The LAN and LINUX interfaces did not use upstream gateways. Their addresses were used as the default gateways for their respective clients.
 
 # Put image 1 here 
 
