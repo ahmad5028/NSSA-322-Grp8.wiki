@@ -128,3 +128,60 @@ This forced SSH to use the requested authentication method and prevented stored 
 ### Result
 
 The Rocky Linux system was successfully enrolled in IdM. SSSD resolved both native IdM and trusted Active Directory users, SSH authentication worked, and user home directories were created automatically.
+***
+
+
+
+
+
+
+
+
+## Validate the Sudo Rule
+
+The available sudo permissions were displayed using:
+
+> sudo -l
+
+The approved command was tested:
+
+> sudo /usr/bin/systemctl status sshd
+
+This command ran successfully and displayed the SSH service status.
+
+The denied command was also tested:
+
+> sudo /usr/bin/id
+
+The system rejected the command because it was not permitted by the centralized sudo policy.
+
+## Design Decisions
+
+* User and host groups were used instead of assigning policies directly to individual objects. This makes the configuration easier to expand and maintain.
+
+* HBAC limited where the group could access services instead of allowing unrestricted login to every enrolled host.
+
+* The default allow_all rule was disabled only after the custom HBAC rule was tested successfully.
+
+* The sudo policy followed the principle of least privilege by allowing only the command required for the task.
+
+* /usr/bin/id was explicitly denied to demonstrate that centralized sudo rules could enforce command restrictions.
+
+## Troubleshooting
+
+When idmuser8 first ran:
+
+> sudo -l
+
+the system reported that the user could not run sudo on g8-linux1. The IdM rules were present, but the Rocky Linux client had not yet refreshed its cached policy.
+
+The SSSD cache was cleared and the service was restarted:
+
+> sudo sss_cache -E
+> sudo systemctl restart sssd
+
+After reconnecting as idmuser8, sudo -l displayed the centralized rules correctly. This confirmed that the problem was caused by cached SSSD policy data rather than an incorrect IdM rule.
+
+## Result
+
+The final access-control configuration successfully demonstrated centralized policy management. The IdM user could connect to the Rocky Linux client through SSH, the HBAC rule limited access to the approved host and services, and the sudo rule allowed only the required administrative command while denying unauthorized commands.
