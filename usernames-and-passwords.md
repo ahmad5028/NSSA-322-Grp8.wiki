@@ -7,9 +7,9 @@ Password: group8@dubai
 ***
 ### Linux info:
 
-Username: 
+Username: student 
 
-Password:
+Password: student
 ***
 ### Windows Server 2025:
 
