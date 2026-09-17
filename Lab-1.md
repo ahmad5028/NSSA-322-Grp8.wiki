@@ -317,3 +317,6 @@ Settings:
 > Reverse DNS zone: 20.168.192.in-addr.arpa
 
 > DNS forwarders: 8.8.8.8 and 8.8.4.4
+
+***
+
