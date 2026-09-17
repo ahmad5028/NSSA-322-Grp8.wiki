@@ -15,7 +15,7 @@ Setting	| Value
 DNS domain | idm.group8.test
 Master server | 192.168.20.10
 
-##Create the Two-Way Trust
+## Create the Two-Way Trust:
 The trust was created from the IdM server using the Active Directory Administrator account
 
 Keep for wiki – Figure 5
