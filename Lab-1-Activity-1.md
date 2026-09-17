@@ -1,8 +1,11 @@
-# Activity 1 - Deploy Red Hat Identity Management
+# Activity 1: Deploy Red Hat Identity Management
 
 A RHEL 9.5 server was provisioned as the Red Hat Identity Management server. Red Hat IdM provides centralized Linux authentication, Kerberos, LDAP, certificate services, and integrated DNS.
 
+***
+
 ## Overview
+
 Setting | Configuration
 -- | -- 
 Hostname | idm1.idm.group8.test
@@ -14,9 +17,11 @@ NetBIOS name | GROUP8IDM
 Reverse DNS zone | 20.168.192.in-addr.arpa
 DNS forwarders | 8.8.8.8, 8.8.4.4
 
+***
 
 ## IdM Installation
-### Settings:
+
+Settings:
 > Hostname: idm1.idm.group8.test
 
 > Domain: idm.group8.test
