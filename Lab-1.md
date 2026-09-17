@@ -99,9 +99,6 @@ Windows Server was authorized in Active Directory as the DHCP server.
 Two active IPv4 scopes were created.
 
 ### Windows scope
-> Network:       192.168.10.0/24
-> Address range: 192.168.10.100–192.168.10.199
-
 
 Option | Purpose | Value
 -- | -- | --
@@ -110,16 +107,12 @@ Option | Purpose | Value
 015 | DNS suffix | ad.group8.test
 
 ## Linux scope
-> Network:       192.168.20.0/24
-> Address range: 192.168.20.100–192.168.20.199
 
 Option | Purpose | Final Value
 -- | -- | --
 003 | Default router | 192.168.20.1
 006 | DNS server | 192.168.20.10
 015 | DNS suffix | idm.group8.test
-
-The dynamic pools began at .100, leaving lower addresses available for gateways, servers and future reservations.
 
 The main servers used static addresses outside the DHCP pools:
 
