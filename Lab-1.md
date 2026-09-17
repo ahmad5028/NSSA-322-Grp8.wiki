@@ -36,7 +36,7 @@ DHCPDNS password: group8@dubai
 ***
 
 ## Overview
-Activity 0 established the networking foundation for the Windows Active Directory and Linux IdM environments. pfSense routed traffic between the two internal networks, while Windows Server provided centralized DNS and DHCP services. DHCP relay allowed the Rocky Linux client to obtain a lease from the Windows DHCP server across a different subnet.
+DHCP relay allowed the Rocky Linux client to obtain a lease from the Windows DHCP server across a different subnet.
 
 The internal networks were:
 
