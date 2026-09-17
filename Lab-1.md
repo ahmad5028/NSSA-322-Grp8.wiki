@@ -28,3 +28,38 @@ DHCPDNS username: svc_dhcpdns
 
 DHCPDNS password: group8@dubai
 ***
+## Windows Client Verification
+
+The Windows client renewed its DHCP lease using:
+
+`ipconfig /release`
+
+`ipconfig /renew`
+
+The resulting configuration was checked with:
+
+`ipconfig /all`
+
+The client received:
+
+> IPv4 network: `192.168.10.0/24`
+
+> Default gateway: `192.168.10.1` 
+
+> DHCP server: `192.168.10.10` 
+
+> DNS server: `192.168.10.10` 
+
+> DNS suffix: `ad.group8.test`
+
+Connectivity and DNS were tested using:
+
+`ping 192.168.10.1`
+
+`ping 192.168.10.10`
+ 
+`nslookup g8-winserv.ad.group8.test`
+
+The Windows client’s A record was then confirmed in Windows DNS.
+
+***
