@@ -11,6 +11,7 @@ Red Hat IdM | idm.group8.test / IDM.GROUP8.TEST | 192.168.20.10Configure DNS For
 ### Settings
 
 Setting	| Value
+-- | --
 DNS domain | idm.group8.test
 Master server | 192.168.20.10
 
