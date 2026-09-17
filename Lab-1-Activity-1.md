@@ -3,8 +3,8 @@
 A RHEL 9.5 server was provisioned as the Red Hat Identity Management server. Red Hat IdM provides centralized Linux authentication, Kerberos, LDAP, certificate services, and integrated DNS.
 
 ## Overview
-### Setting | Configuration
--- | --
+Setting | Configuration
+-- | -- 
 Hostname | idm1.idm.group8.test
 IP address | 192.168.20.10/24
 Default gateway	| 192.168.20.1
