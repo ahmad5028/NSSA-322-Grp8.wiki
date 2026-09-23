@@ -221,10 +221,6 @@ Windows DNS was authoritative for `ad.group8.test` because Active Directory depe
 
 > Both Windows systems could ping `192.168.10.1`, but they could not initially ping each other. The pfSense LAN rule already allowed IPv4 traffic, so the issue was traced to Windows Firewall. After the required ICMPv4 rule was enabled, both machines could communicate.
 
-### Client DNS record was missing
-
-The Windows client received a valid DHCP lease, but its A record did not initially appear in DNS. DHCP was configured to always register records using `GROUP8AD\svc_dhcpdns`. After renewing the client lease, the A record appeared in `ad.group8.test`.
-
 ### Administrative networking command failed
 
 The command `arp -d *` returned an elevation error. Opening PowerShell or Command Prompt as Administrator resolved the issue.
