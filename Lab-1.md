@@ -353,8 +353,8 @@ The RHEL server was successfully configured as an operational IdM server with in
 
 
 
-Activity 2 – Establish the AD–IdM Trust
-Overview
+# Activity 2 – Establish the AD–IdM Trust
+## Overview
 
 A two-way trust was created between the Windows Active Directory domain and the Red Hat IdM domain. This allows users from either identity environment to be recognized across both domains.
 
