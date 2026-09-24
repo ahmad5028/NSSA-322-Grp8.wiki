@@ -314,7 +314,9 @@ Integrated DNS was selected so that IdM could automatically maintain the DNS and
 After installation, the IdM services were checked:
 
 sudo ipactl status
+
 ipa server-show idm1.idm.group8.test
+
 ipa dnszone-show idm.group8.test
 
 The results confirmed that the Directory Server, Kerberos, DNS, HTTP, certificate, and other IdM services were running. The forward DNS zone was active, and idm1.idm.group8.test was listed as the authoritative name server.
@@ -349,75 +351,7 @@ The RHEL server was successfully configured as an operational IdM server with in
 
 ***
 
-# Activity 2
 
-
-## Overview
-
-A two-way trust was created between the Windows Active Directory domain and the Red Hat IdM domain. This allows users from either identity environment to be recognized across both domains.
-
-
-Environment | Domain/Realm | DNS server
--- | -- | --
-Environment | Domain/Realm | DNS server
-Active Directory | ad.group8.test / AD.GROUP8.TEST | 192.168.10.10
-Red Hat IdM | idm.group8.test / IDM.GROUP8.TEST | 192.168.20.10Configure DNS Forwarding
-
-## Configure DNS Forwarding
-
-DNS forwarding was required so that each domain could resolve names and service records from the other domain.
-
-On the Windows DNS server, a conditional forwarder was created:
-### Settings
-
-Setting	| Value
--- | --
-DNS domain | idm.group8.test
-Master server | 192.168.20.10
-
-On the IdM server, a DNS forward zone was created for Active Directory:
-
-kinit admin
-
-ipa dnsforwardzone-add ad.group8.test \
-  --forwarder=192.168.10.10 \
-  --forward-policy=first
-
-DNS resolution was verified using the LDAP and Kerberos service records:
-
-dig +short SRV _ldap._tcp.dc._msdcs.ad.group8.test.
-dig +short SRV _kerberos._tcp.dc._msdcs.ad.group8.test.
-dig +short SRV _ldap._tcp.idm.group8.test.
-dig +short SRV _kerberos._udp.idm.group8.test.
-
-The returned records identified the correct AD and IdM servers.
-
-***
-
-## Prepare IdM for the Trust
-
-Trust support was installed and configured on the IdM server:
-
-sudo dnf install -y ipa-server-trust-ad
-sudo ipa-adtrust-install
-
-Trusted-domain support in slapi-nis was enabled during setup. The required Samba, Kerberos, LDAP, DNS, and RPC services were then checked.
-
-***
- 
-## Create the Two-Way Trust:
-The trust was created from the IdM server using the Active Directory Administrator account
-
-kinit admin
-
-ipa trust-add \
-  --type=ad ad.group8.test \
-  --admin Administrator \
-  --password \
-  --range-type=ipa-ad-trust \
-  --two-way=true
-
-The Active Directory Administrator password was entered when requested.
 
 Activity 2 – Establish the AD–IdM Trust
 Overview
@@ -448,8 +382,11 @@ ipa dnsforwardzone-add ad.group8.test \
 DNS resolution was verified using the LDAP and Kerberos service records:
 
 dig +short SRV _ldap._tcp.dc._msdcs.ad.group8.test.
+
 dig +short SRV _kerberos._tcp.dc._msdcs.ad.group8.test.
+
 dig +short SRV _ldap._tcp.idm.group8.test.
+
 dig +short SRV _kerberos._udp.idm.group8.test.
 
 The returned records identified the correct AD and IdM servers.
@@ -459,6 +396,7 @@ Prepare IdM for the Trust
 Trust support was installed and configured on the IdM server:
 
 sudo dnf install -y ipa-server-trust-ad
+
 sudo ipa-adtrust-install
 
 Trusted-domain support in slapi-nis was enabled during setup. The required Samba, Kerberos, LDAP, DNS, and RPC services were then checked.
@@ -483,7 +421,9 @@ The Active Directory Administrator password was entered when requested.
 The trust and trusted domain were verified with:
 
 ipa trust-show ad.group8.test
+
 ipa trustdomain-find ad.group8.test
+
 ipa idrange-find
 
 The trusted-domain information was then refreshed:
