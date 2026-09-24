@@ -269,7 +269,28 @@ DNS forwarders | 8.8.8.8, 8.8.4.4
 
 ***
 
+## Server Preparation
+
+The server was assigned a static address because DNS and identity services must remain reachable at a consistent location. Its hostname and DNS resolution were verified before installing IdM.
+
+hostnamectl
+ip address
+ip route
+
+The required IdM packages were installed from the configured RHEL repositories. The server remained in SELinux enforcing mode, and the required firewall services were enabled.
+
+getenforce 
+sudo firewall-cmd --list-all
+
+***
+
 ## IdM Installation
+
+IdM was installed with integrated DNS:
+
+sudo ipa-server-install
+
+The installation used the following settings:
 
 Settings:
 > Hostname: idm1.idm.group8.test
@@ -283,6 +304,48 @@ Settings:
 > Reverse DNS zone: 20.168.192.in-addr.arpa
 
 > DNS forwarders: 8.8.8.8 and 8.8.4.4
+
+Integrated DNS was selected so that IdM could automatically maintain the DNS and service records required by Kerberos, LDAP, and Linux clients.
+
+***
+
+## Validation
+
+After installation, the IdM services were checked:
+
+sudo ipactl status
+ipa server-show idm1.idm.group8.test
+ipa dnszone-show idm.group8.test
+
+The results confirmed that the Directory Server, Kerberos, DNS, HTTP, certificate, and other IdM services were running. The forward DNS zone was active, and idm1.idm.group8.test was listed as the authoritative name server.
+
+The web interface was also tested by opening:
+
+https://idm1.idm.group8.test
+
+A Kerberos ticket was obtained to confirm that the IdM administrator account was working:
+
+kinit admin
+klist
+
+Keep for wiki – Figure 4: Insert Screenshot 10 showing ipactl status, ipa server-show, and ipa dnszone-show.
+Caption: Red Hat IdM services running successfully with the idm.group8.test integrated DNS zone.
+
+***
+
+## Design Decisions
+- A static IP address was used because DNS and identity services require a stable address.
+- A separate namespace, idm.group8.test, was used to keep the Linux identity environment separate from the Windows domain.
+- The uppercase realm IDM.GROUP8.TEST follows Kerberos naming conventions.
+- Integrated DNS was enabled so IdM could automatically create its required LDAP and Kerberos service records.
+- SELinux remained enforcing to meet the lab’s security requirements.
+- Public DNS forwarders allowed external names to be resolved without making IdM authoritative for public domains.
+
+***
+
+## Result
+
+The RHEL server was successfully configured as an operational IdM server with integrated DNS, Kerberos, LDAP, certificate services, firewall protection, and SELinux enforcement. It was ready to establish DNS forwarding and a trust relationship with the Windows Active Directory domain.
 
 ***
 
