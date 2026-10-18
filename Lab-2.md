@@ -1,603 +1,363 @@
-NSSA322 – LAB 2: OBSERVABILITY, MONITORING & CENTRALIZED LOGGING
+# Lab 2: Observability, Monitoring & Centralized Logging
 
-Group: Group 8
-Course: NSSA322 – Systems Administration II
-Date: October 17, 2026
+**Group 8 | NSSA322 – Systems Administration II**
 
-========================================
-1. INTRODUCTION AND OBJECTIVES
-========================================
+---
 
-The purpose of Lab 2 was to implement centralized monitoring and logging within our hybrid network infrastructure using Zabbix and Graylog.
+# Activity 0: Infrastructure Review & VM Provisioning
 
-Zabbix provides visibility into system performance, including CPU utilization, memory consumption, disk usage, and host availability. Graylog provides centralized collection and searching of Linux system logs and Windows Event Logs.
+## Overview
 
-Together, these tools allow administrators to identify performance problems, investigate system errors, and respond to incidents more effectively.
+Lab 2 extended the Group 8 hybrid infrastructure from Lab 1 by adding **Zabbix** for system monitoring and **Graylog** for centralized logging. These services provide visibility into Linux resource usage, Windows security events, and operational problems across the environment.
 
-The main objectives were to:
+The existing Windows and Linux networks remained separated by pfSense, as documented in [Lab 1](https://github.com/ahmad5028/NSSA-322-Grp8/wiki/Lab-1).
 
-- Deploy a Zabbix monitoring server.
-- Configure local and remote monitored hosts.
-- Create a dashboard displaying system metrics.
-- Deploy Graylog for centralized logging.
-- Forward Linux and Windows logs to Graylog.
-- Configure and test a Zabbix alert.
-- Create a Graylog dashboard for critical and error logs.
+## Virtual Machine Inventory
 
-========================================
-2. ACTIVITY 0 – INFRASTRUCTURE REVIEW
-========================================
+| Virtual machine | Role | IP address |
+| --- | --- | --- |
+| `RockyLinux-4205` | Zabbix monitoring server | `192.168.20.100` |
+| `RockyLinux-4227` | Remote Linux monitoring host | `192.168.20.10` |
+| `RockyLinux-4247` | Graylog logging server | `192.168.20.103` |
+| `WinServ2025-0065` | Windows Event Log source | `192.168.10.10` |
+| `RHEL9-0162` | Additional monitored Linux host | IP not recorded |
 
-Our monitoring environment consists of the following virtual machines:
+## Design Decisions
 
-RockyLinux-4205
-Role: Zabbix Server
-IP Address: 192.168.20.100
+Zabbix and Graylog were deployed on separate Rocky Linux VMs to isolate resource-intensive monitoring and logging workloads. This also allows each service to be managed and troubleshot independently.
 
-RockyLinux-4227
-Role: Remote Zabbix-monitored Linux host
-IP Address: 192.168.20.10
+The Linux monitoring environment operates on the `192.168.20.0/24` network, while the Windows log source is on `192.168.10.0/24`. The existing pfSense routing infrastructure connects these networks.
 
-RockyLinux-4247
-Role: Graylog Server
-IP Address: 192.168.20.103
+## Result
 
-WinServ2025-0065
-Role: Windows Event Log Source
-IP Address: 192.168.10.10
+The existing hybrid infrastructure was extended with dedicated monitoring and logging servers, providing a foundation for the remaining activities.
 
-RHEL9-0162
-Role: Additional Zabbix-monitored host
-IP Address: [Confirm IP]
+---
 
-DESIGN DECISIONS
+# Activity 1: Zabbix Server Deployment
 
-We used separate Linux virtual machines for Zabbix and Graylog to separate performance monitoring from centralized log collection.
+## Overview
 
-This allows both services to operate independently and reduces competition for system resources.
+Zabbix was deployed on `RockyLinux-4205` to monitor host availability and resource usage across the lab environment.
 
-The environment includes Linux and Windows systems, allowing administrators to monitor performance and investigate logs across different operating systems.
+| Setting | Configuration |
+| --- | --- |
+| Server | `RockyLinux-4205` |
+| IP address | `192.168.20.100` |
+| Zabbix version | `7.0.31` |
+| Web interface observed | `http://localhost/zabbix` |
 
-[Add VM specifications and architecture diagram here.]
+## Server and Frontend Verification
 
-========================================
-3. ACTIVITY 1 – ZABBIX SERVER DEPLOYMENT
-========================================
+The Zabbix frontend was accessible through Firefox and displayed monitored hosts and performance data. The following commands are useful for verifying the server installation and service state:
 
-Zabbix was deployed on RockyLinux-4205 to monitor our infrastructure.
-
-Zabbix Server IP:
-192.168.20.100
-
-Zabbix Web Interface:
-http://localhost/zabbix
-
-Zabbix Version:
-7.0.31
-
-The Zabbix web interface was successfully accessed through Firefox.
-
-The monitoring environment displayed multiple monitored hosts and collected system performance information.
-
-VERIFICATION
-
-The Zabbix frontend was operational and displayed monitoring information.
-
-Remote monitored hosts appeared as enabled and available.
-
-Additional verification commands:
-
+```bash
 zabbix_server --version
-
 systemctl status zabbix-server
+```
 
-[Add actual command output when verified.]
+The web frontend was operational. The command outputs above should be retained as verification evidence if available.
 
-SCREENSHOT 1:
-Zabbix web interface showing successful access.
+### Screenshot 1 — Zabbix Server Dashboard
 
-========================================
-4. ACTIVITY 2 – ZABBIX AGENTS AND DASHBOARD
-========================================
+<img width="1434" height="929" alt="image" src="https://github.com/user-attachments/assets/d7727fec-356b-4773-87b4-5a8fe41fd1d9" />
 
-Zabbix monitoring was configured for multiple Linux hosts.
+*Figure 1. Zabbix 7.0.31 Global View confirming that the Zabbix server is running and the monitoring frontend is accessible.*
 
-The monitored hosts included:
+## Design Decisions
 
-- RHEL9-0162
-- RockyLinux-4227
+A dedicated monitoring server keeps Zabbix collection and dashboard workloads separate from the monitored machines. The frontend provides one place to inspect multiple systems without logging into each host.
+
+## Result
+
+The Zabbix web interface was operational and ready to display metrics from local and remote Linux systems.
+
+---
+
+# Activity 2: Zabbix Agents, Monitoring & Dashboard
+
+## Overview
+
+Zabbix monitoring was configured for the Zabbix server and remote Linux hosts. The Zabbix interface showed the following enabled and available hosts:
+
+- `RockyLinux-4227`
+- `RHEL9-0162`
 - Zabbix server
 
-All three hosts appeared as enabled and available in the Zabbix interface.
+## Local Server Monitoring Dashboard
 
-DASHBOARD CONFIGURATION
+A dashboard named **Local Server Monitoring** was created to display key performance metrics for `RockyLinux-4227`.
 
-A dashboard titled "Local Server Monitoring" was created.
+| Metric | Observed value | Operational purpose |
+| --- | ---: | --- |
+| CPU utilization | 0.48% | Detect processor saturation |
+| Memory utilization | 17.66% | Identify memory pressure |
+| Root filesystem utilization | 14.96% | Detect storage capacity problems |
 
-The dashboard displayed three metrics for RockyLinux-4227:
+These values were observed during normal operation; they are not fixed thresholds.
 
-CPU Utilization: 0.48%
+### Agent Test
 
-Memory Utilization: 17.66%
+The agent was tested with:
 
-Root Filesystem Utilization: 14.96%
-
-These were observed values during normal operation.
-
-METRIC EXPLANATIONS
-
-CPU utilization helps identify excessive processor usage that may affect system performance.
-
-Memory utilization helps administrators identify memory pressure and possible resource shortages.
-
-Filesystem utilization helps prevent storage exhaustion and service interruptions.
-
-AGENT VERIFICATION
-
-The following command was used:
-
+```bash
 zabbix_agent2 -t 'system.cpu.load[all,avg1]'
+```
 
-Output:
+Observed output:
 
+```text
 system.cpu.load[all,avg1] [s|0.000000]
+```
 
-This confirmed that the Zabbix agent could retrieve CPU load information locally.
+This confirmed that the local agent could return CPU load information.
 
-SCREENSHOT 2:
-Local Server Monitoring dashboard showing CPU, memory, and filesystem utilization.
+## Design Decisions
 
-[Add screenshot of agent test output.]
+CPU, memory, and disk usage were selected because they help administrators detect the most common causes of degraded host performance. Monitoring these metrics centrally makes it easier to identify abnormal resource consumption.
 
-========================================
-5. ACTIVITY 3 – GRAYLOG CENTRALIZED LOGGING
-========================================
+## Result
 
-Graylog was deployed on RockyLinux-4247 to collect Linux system logs and Windows Event Logs.
+The dashboard displayed live resource data for the monitored Rocky Linux host, and the agent test successfully returned a CPU load value.
 
-Graylog Server IP:
-192.168.20.103
+---
 
-Graylog Web Interface:
-http://192.168.20.103:9000
+# Activity 3: Graylog Centralized Logging
 
-Graylog Version:
-7.0.14
+## Overview
 
-LINUX LOG FORWARDING
+Graylog was deployed on `RockyLinux-4247` to collect logs from both Linux and Windows systems.
 
-A Syslog UDP input was configured in Graylog.
+| Setting | Configuration |
+| --- | --- |
+| Server | `RockyLinux-4247` |
+| IP address | `192.168.20.103` |
+| Graylog version | `7.0.14` |
+| Web interface | `http://192.168.20.103:9000` |
+| Linux Syslog input | UDP `1514` |
+| Windows Beats input | TCP `5044` |
 
-Protocol: UDP
-Port: 1514
+## Linux Syslog Forwarding
 
-The Linux client was configured to forward logs using rsyslog.
+A Syslog UDP input was configured in Graylog on port `1514`. The Linux client used `rsyslog` to forward its messages to the Graylog server.
 
-Configuration:
-
+```text
 *.* action(type="omfwd"
            target="192.168.20.103" port="1514" protocol="udp")
+```
 
-The configuration was validated using:
+The rsyslog configuration was validated and the service restarted:
 
+```bash
 sudo rsyslogd -N1
-
-The validation completed successfully.
-
-The rsyslog service was restarted:
-
 sudo systemctl restart rsyslog
+```
 
-LINUX LOG TESTING
+A test log entry was generated:
 
-A test message was generated using:
-
+```bash
 logger -p user.info -t Group8-Linux-Test "Group 8 Linux log forwarding successful"
+```
 
-The message appeared in Graylog.
+Graylog received a Linux test message, **Group 8 Linux monitoring test successful**, from source `sentinel.idm.group8.test`, as shown in the provided screenshot. This confirmed that Linux syslog forwarding was working.
 
-Message:
-Group 8 Linux log forwarding successful
+### Screenshot 2 — Graylog Linux Log Verification
 
-Source:
-sentinel
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/2ab2ede2-fcde-47d7-aba4-022994c767d8" />
 
-Result:
-Successfully received and searchable.
+*Figure 2. Graylog search results showing a successfully received Linux test message from `sentinel.idm.group8.test`.*
 
-SCREENSHOT 3:
-Graylog showing the Linux test message.
+## Windows Event Log Forwarding
 
-----------------------------------------
-WINDOWS EVENT LOG FORWARDING
-----------------------------------------
+Winlogbeat `9.5.5` was configured on `WinServ2025-0065` to forward Windows Event Logs to Graylog over TCP port `5044`.
 
-Winlogbeat 9.5.5 was configured on the Windows Server to forward event logs to Graylog.
+The output destination in `winlogbeat.yml` was:
 
-Windows Server:
-WinServ2025-0065
-
-Graylog Destination:
-192.168.20.103
-
-Protocol:
-TCP
-
-Port:
-5044
-
-Winlogbeat configuration:
-
+```yaml
 output.logstash:
   hosts: ["192.168.20.103:5044"]
+```
 
-CONFIGURATION VERIFICATION
+The configuration and connectivity were checked in PowerShell:
 
-The following PowerShell commands were used:
-
+```powershell
 .\winlogbeat.exe test config -c .\winlogbeat.yml
-
 .\winlogbeat.exe test output -c .\winlogbeat.yml
-
-The configuration test returned:
-
-Config OK
-
-The output connectivity test succeeded.
-
-The Winlogbeat service was started using:
-
 Start-Service -Name winlogbeat
+Get-Service -Name winlogbeat
+```
 
-The service status was verified as Running.
+The configuration test returned `Config OK`, the output test connected successfully, and the service was running.
 
-WINDOWS LOG VERIFICATION
+### Windows Log Verification
 
-Graylog successfully displayed Windows Security events originating from G8-WINSERV.
+Graylog displayed Windows Security events from `G8-WINSERV`, including successful logons, logoffs, and special privileges assigned during logon. One 15-minute search returned **219 Windows messages**.
 
-Examples included:
+## Design Decisions
 
-- Successful account logon events.
-- Account logoff events.
-- Special privileges assigned during logon.
+Centralizing logs avoids the need to sign in to each server individually when investigating incidents. Linux Syslog and Windows Winlogbeat were used to collect messages from both operating systems into the same search interface.
 
-A Graylog search returned 219 Windows log messages within a 15-minute window.
+## Result
 
-This confirmed that Windows Event Logs were being received successfully.
+Graylog successfully received searchable Linux syslog messages and Windows Security events.
 
-SCREENSHOT 4:
-Graylog showing Windows Security events.
+---
 
-========================================
-6. ACTIVITY 4 – ALERTING AND VALIDATION
-========================================
+# Activity 4: Alerting, Validation & Operational Reflection
 
-ZABBIX CPU ALERT
+## Overview
 
-A custom CPU utilization trigger was created for RockyLinux-4227.
+A Zabbix alert was created and tested by deliberately generating high CPU usage on the monitored Linux host. A Graylog dashboard was also created to highlight critical and error-level messages.
 
-Trigger Name:
-Group8 - High CPU Utilization
+## Zabbix High CPU Alert
 
-Host:
-RockyLinux-4227
+| Setting | Value |
+| --- | --- |
+| Trigger name | `Group8 - High CPU Utilization` |
+| Host | `RockyLinux-4227` |
+| Severity | High |
+| Threshold | Average CPU utilization above 80% |
+| Evaluation window | 5 minutes |
+| Status | Enabled |
 
-Severity:
-High
+Trigger expression:
 
-Threshold:
-CPU utilization above 80%
-
-Monitoring Period:
-5 minutes
-
-Trigger Status:
-Enabled
-
-Trigger Expression:
-
+```text
 avg(/RockyLinux-4227/system.cpu.util,5m)>80
+```
 
-This trigger detects when average CPU utilization exceeds 80% over a five-minute period.
+### CPU Stress Test
 
-CPU STRESS TEST
+The `stress-ng` utility was installed and used to simulate sustained high CPU utilization on the two-core VM.
 
-The stress-ng utility was installed on RockyLinux-4227.
-
-The virtual machine had two CPU cores.
-
-The following command was used to simulate high CPU usage:
-
-stress-ng --cpu 2 --cpu-load 95 --timeout 7m --metrics-brief
-
-This command generated approximately 95% CPU load using two workers.
-
-The recorded test completed after approximately 5 minutes and 56 seconds.
-
-Test Results:
-
-CPU Workers: 2
-Successful Workers: 2
-Failed Workers: 0
-
-ZABBIX ALERT RESULTS
-
-During the test, Zabbix successfully detected the high CPU condition.
-
-The Monitoring > Problems page displayed:
-
-Host:
-RockyLinux-4227
-
-Problem:
-Group8 - High CPU Utilization
-
-Severity:
-High
-
-Status:
-PROBLEM
-
-Trigger Time:
-October 17, 2026 at 7:00:25 PM
-
-This confirmed that Zabbix could detect sustained high CPU utilization.
-
-SCREENSHOT 5:
-Zabbix trigger configuration showing the High CPU alert.
-
-SCREENSHOT 6:
-Zabbix Problems page showing the triggered CPU alert.
-
-========================================
-7. GRAYLOG CRITICAL LOG DASHBOARD
-========================================
-
-A saved Graylog search was created with the title:
-
-Group8 - Critical and Error Logs
-
-Search Expression:
-
-level:[0 TO 3]
-
-This filter selects log messages with severity levels 0 through 3.
-
-These levels commonly represent emergency, alert, critical, and error conditions in Syslog.
-
-A Graylog dashboard was created with the following name:
-
-Group8 - Critical and Error Logs
-
-A widget was added with the title:
-
-Group8 - Critical and Error Log Count
-
-Widget Type:
-Single Number
-
-Time Range:
-24 Hours
-
-During final verification, the dashboard displayed:
-
-11,892 matching messages
-
-The dashboard was saved and refreshed successfully.
-
-The widget remained visible and continued displaying matching log information.
-
-SCREENSHOT 7:
-Graylog search showing critical and error logs.
-
-SCREENSHOT 8:
-Graylog dashboard showing the Critical and Error Log Count widget.
-
-========================================
-8. TROUBLESHOOTING JOURNAL
-========================================
-
-ISSUE 1: INCORRECT GRAYLOG IP ADDRESS
-
-Problem:
-
-Winlogbeat initially failed its output connectivity test.
-
-Cause:
-
-The Graylog destination address was incorrectly entered as:
-
-192.169.20.103
-
-The correct address was:
-
-192.168.20.103
-
-Resolution:
-
-The destination address was corrected in winlogbeat.yml.
-
-The connectivity test was repeated.
-
-Result:
-
-Winlogbeat successfully connected to Graylog on TCP port 5044.
-
-----------------------------------------
-
-ISSUE 2: WINDOWS LOG FORWARDING VERIFICATION
-
-Problem:
-
-The Windows-to-Graylog connection required additional verification.
-
-Troubleshooting:
-
-PowerShell commands were used to verify TCP connectivity, validate the Winlogbeat configuration, and inspect the Windows service.
-
-Resolution:
-
-The Winlogbeat service was started and its status was verified.
-
-Result:
-
-Windows Security events successfully appeared in Graylog.
-
-----------------------------------------
-
-ISSUE 3: STRESS-NG NOT INSTALLED
-
-Problem:
-
-The stress-ng utility was not initially available on RockyLinux-4227.
-
-Troubleshooting:
-
-The following command was used:
-
-command -v stress-ng
-
-No executable path was returned.
-
-An attempted package installation using an invalid dnf option failed.
-
-Resolution:
-
-Package availability was checked using:
-
-sudo dnf list --available stress-ng
-
-The package was installed using:
-
+```bash
 sudo dnf install -y stress-ng
+stress-ng --cpu 2 --cpu-load 95 --timeout 7m --metrics-brief
+```
 
-Installation was verified using:
+The recorded run completed after approximately 5 minutes and 56 seconds, with two successful workers and zero failed workers.
 
+### Alert Verification
+
+Zabbix displayed the following problem:
+
+| Field | Observed result |
+| --- | --- |
+| Host | `RockyLinux-4227` |
+| Problem | `Group8 - High CPU Utilization` |
+| Severity | High |
+| Status | `PROBLEM` |
+| Trigger time | October 17, 2026, 7:00:25 PM |
+
+This confirmed that the configured trigger detected the sustained high CPU condition.
+
+### Screenshot 3 — Zabbix High CPU Problem
+
+<img width="1314" height="800" alt="image" src="https://github.com/user-attachments/assets/626a3796-aecc-43d8-9e30-138c1cdc1dbc" />
+
+*Figure 3. Zabbix reports the high-severity `Group8 - High CPU Utilization` problem on `RockyLinux-4227` during CPU stress testing.*
+
+## Graylog Critical and Error Log Dashboard
+
+A saved search and dashboard were created with the name **Group8 - Critical and Error Logs**.
+
+Search query:
+
+```text
+level:[0 TO 3]
+```
+
+This query selects Syslog severity levels 0 through 3: emergency, alert, critical, and error.
+
+| Setting | Value |
+| --- | --- |
+| Dashboard | `Group8 - Critical and Error Logs` |
+| Widget | `Group8 - Critical and Error Log Count` |
+| Widget type | Single Number |
+| Time range | 24 hours |
+| Observed matching messages | 11,892 |
+
+The dashboard was saved and refreshed successfully. The count represents the messages matching the search in the selected time window.
+
+### Screenshot 4 — Graylog Critical and Error Dashboard
+
+<img width="632" height="362" alt="image" src="https://github.com/user-attachments/assets/ebed6b68-664b-4a7d-b98c-750e04be8d76" />
+
+*Figure 4. Saved Group 8 Graylog dashboard displaying 11,892 matching messages in the critical and error log count widget over the previous 24 hours.*
+
+## Troubleshooting Summary
+
+### Incorrect Graylog Destination Address
+
+Winlogbeat initially failed its output connectivity test because the destination address had been entered as `192.169.20.103`. After correcting it to `192.168.20.103`, the connectivity test succeeded on TCP port `5044`.
+
+### Windows Forwarding Verification
+
+PowerShell configuration and output tests were used to verify Winlogbeat. After the service was started and checked, Windows Security events appeared in Graylog.
+
+### Missing CPU Stress Utility
+
+`stress-ng` was initially unavailable. Its package availability was checked, and it was installed through `dnf`:
+
+```bash
+command -v stress-ng
+sudo dnf list --available stress-ng
+sudo dnf install -y stress-ng
 stress-ng --version
+```
 
-Result:
+The subsequent CPU stress test successfully triggered the Zabbix alert.
 
-The CPU stress test completed successfully and Zabbix generated the High CPU alert.
+## Operational Reflection
 
-========================================
-9. OPERATIONAL REFLECTION
-========================================
+Zabbix and Graylog provided complementary visibility into the Group 8 infrastructure. Zabbix made it possible to observe CPU, memory, disk, and host availability metrics without individually connecting to each machine. Graylog made Linux and Windows logs searchable from one location, simplifying troubleshooting and security-event investigation.
 
-Implementing Zabbix and Graylog provided centralized visibility into the performance, availability, and security-related events of our hybrid infrastructure.
+The CPU stress test demonstrated that Zabbix could detect a sustained performance problem and display a high-severity alert. The Linux and Windows forwarding tests showed that Graylog could collect events across both operating systems.
 
-Without these tools, administrators would need to connect to individual systems to inspect resource utilization and system logs.
+In a production environment, this setup could be extended with automated alert notifications, additional monitored devices, encrypted log forwarding, role-based access controls, longer-term log retention, and dashboards for specific operational teams.
 
-Zabbix allowed us to monitor CPU, memory, and filesystem utilization across multiple Linux hosts. It also allowed us to detect sustained high CPU utilization automatically.
+## Activity 4 Result
 
-Graylog provided a centralized location for collecting and searching Linux and Windows logs. This made troubleshooting and event investigation more efficient.
+The Zabbix high CPU alert triggered successfully, and the Graylog dashboard displayed critical and error-level log counts.
 
-During the lab, we successfully simulated high CPU utilization and confirmed that Zabbix generated an alert.
+---
 
-We also verified successful Linux and Windows log forwarding into Graylog.
+# Screenshot Evidence
 
-In a production environment, we would expand the monitoring system by adding more hosts, configuring automated notifications, enabling encrypted log forwarding, creating additional dashboards, and implementing log retention policies.
+The four figures embedded in Activities 1, 3, and 4 document the operational Zabbix server, Linux log ingestion, the triggered CPU alert, and the saved Graylog dashboard. Additional screenshots may be required if the lab grading rubric specifies six to eight images.
 
-========================================
-10. NETWORK ARCHITECTURE
-========================================
+---
 
-ZABBIX MONITORING
+# Conclusion
 
-Zabbix Server:
-RockyLinux-4205
-192.168.20.100
+Lab 2 extended the Group 8 hybrid network with centralized monitoring and logging. Zabbix collected resource metrics from Linux hosts and detected a simulated high CPU condition. Graylog received and indexed Linux syslog messages and Windows Security events and provided a dashboard for important log severities.
 
-Monitored Linux Client:
-RockyLinux-4227
-192.168.20.10
+Together, these services establish a foundation for infrastructure troubleshooting, performance analysis, and incident detection in later labs.
 
-Additional Monitored Host:
-RHEL9-0162
+---
 
-The Zabbix server collects CPU, memory, filesystem, and host availability metrics.
+# Access Accounts and Credentials
 
-GRAYLOG CENTRALIZED LOGGING
+The following table records service access details without exposing passwords in the GitHub Wiki. Replace unverified usernames only after checking the actual account configuration. Store passwords in an approved private password manager or other instructor-approved secure location.
 
-Graylog Server:
-RockyLinux-4247
-192.168.20.103
+| System | Access URL / Host | Username | Password |
+| --- | --- | --- | --- |
+| Zabbix web interface | `http://192.168.20.100/zabbix` | Not verified | Stored securely — not published |
+| Graylog web interface | `http://192.168.20.103:9000` | Not verified | Stored securely — not published |
+| Zabbix Linux server | `RockyLinux-4205` | Not verified | Stored securely — not published |
+| Graylog Linux server | `RockyLinux-4247` | Not verified | Stored securely — not published |
+| Monitored Linux client | `RockyLinux-4227` | Not verified | Stored securely — not published |
+| Windows Event Log source | `WinServ2025-0065` | Not verified | Stored securely — not published |
 
-Linux Log Source:
-Syslog UDP port 1514
+**Credential handling:** Do not commit real passwords, tokens, or recovery codes to this wiki. Share access privately with authorized group members.
 
-Windows Log Source:
-WinServ2025-0065
-192.168.10.10
+---
 
-Windows logs are forwarded through Winlogbeat using TCP port 5044.
+# References
 
-Administrators access Graylog through its web interface on port 9000.
-
-[Insert updated network architecture diagram here.]
-
-========================================
-11. OFFICIAL DOCUMENTATION
-========================================
-
-Zabbix:
-https://www.zabbix.com/
-
-Zabbix Documentation:
-https://www.zabbix.com/documentation/current/en/manual
-
-Graylog:
-https://graylog.org/
-
-Graylog Documentation:
-https://go2docs.graylog.org/
-
-Winlogbeat Documentation:
-https://www.elastic.co/docs/reference/beats/winlogbeat
-
-Rsyslog Documentation:
-https://www.rsyslog.com/doc/
-
-========================================
-12. INDIVIDUAL CONTRIBUTIONS
-========================================
-
-Member A:
-[Enter name]
-
-Responsibilities:
-[Enter actual Zabbix server deployment and monitoring contributions.]
-
-Member B:
-[Enter name]
-
-Responsibilities:
-[Enter actual Zabbix agent, dashboard, and alert contributions.]
-
-Member C:
-[Enter name]
-
-Responsibilities:
-[Enter actual Graylog deployment, log forwarding, testing, and documentation contributions.]
-
-========================================
-13. CONCLUSION
-========================================
-
-Lab 2 demonstrated the benefits of combining performance monitoring with centralized log management.
-
-Zabbix successfully collected monitoring data from Linux systems and detected a simulated high CPU condition.
-
-Graylog successfully received Linux and Windows logs and provided a dashboard for monitoring critical and error messages.
-
-The completed environment provides a foundation for advanced infrastructure monitoring, incident detection, and troubleshooting in future labs.
-
-========================================
-ADDITIONAL ITEMS TO VERIFY
-========================================
-
-- Updated network architecture diagram.
-- VM CPU, RAM, and storage specifications.
-- Zabbix server service status and DNS verification.
-- Additional host or SNMP monitoring evidence.
-- Actual individual team member contributions.
-- Eight captioned screenshots.
+- [Zabbix](https://www.zabbix.com/)
+- [Zabbix Documentation](https://www.zabbix.com/documentation/current/en/manual)
+- [Graylog](https://graylog.org/)
+- [Graylog Documentation](https://go2docs.graylog.org/)
+- [Winlogbeat Documentation](https://www.elastic.co/docs/reference/beats/winlogbeat)
+- [rsyslog Documentation](https://www.rsyslog.com/doc/)
