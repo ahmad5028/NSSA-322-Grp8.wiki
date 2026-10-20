@@ -2,17 +2,16 @@
 
 1. Infrastructure Overview and Architecture
 
-## Activity 0 — TrueNAS Provisioning and Network Verification
+## Activity 0: TrueNAS Provisioning and Network Verification
 
 A dedicated TrueNAS SCALE 25.10 virtual machine was provisioned in RLES for enterprise storage services.
 
-**TrueNAS IP Address:** `192.168.20.20`  
-**TrueNAS VM:** NSSA-322-Gr1716  
-**Hostname/FQDN:** `nas.idm.group8.test`  
-**DNS Servers:** `192.168.10.10`  
-**Default Gateway:** `192.168.20.1`
-**Boot Disk:** [Enter verified size]  
-**Data Disks:** [Enter verified disk sizes]
+Configuration | Value
+-- | --
+**TrueNAS IP Address:** | `192.168.20.20`
+**Hostname/FQDN:** | `nas.idm.group8.test` 
+**DNS Servers:** | `192.168.10.10`  
+**Default Gateway:** | `192.168.20.1`
 
 The storage appliance was deployed separately from the Zabbix, Graylog, and identity management servers to maintain service isolation.
 
