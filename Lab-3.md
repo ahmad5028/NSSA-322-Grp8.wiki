@@ -26,13 +26,13 @@ The network configuration and disk inventory were reviewed before creating the Z
 
 ## Activity 1 — ZFS Pool and Dataset Configuration
 
-We created a ZFS storage pool named `tank` on the dedicated TrueNAS SCALE 25.10 appliance.
+We created a ZFS storage pool named `minitrue` on the dedicated TrueNAS SCALE 25.10 appliance.
 
 **Storage configuration:**
 
-- Pool name: `tank`
+- Pool name: `minitrue`
 - VDEV layout: Two-disk mirror
-- Data disks: Two 20 GiB virtual disks
+- Data disks: Two 40 GiB virtual disks
 - Pool status: ONLINE
 - Compression: LZ4
 - Encryption: Disabled for the lab
@@ -47,9 +47,9 @@ The mirror provides approximately one disk's usable capacity instead of the comb
 
 We created three child datasets:
 
-- `tank/dept` — Departmental storage for Windows SMB sharing.
-- `tank/linux` — Storage for Linux NFS clients.
-- `tank/backup` — Storage for local snapshot replication.
+- `minitrue/dept` — Departmental storage for Windows SMB sharing.
+- `minitrue/linux` — Storage for Linux NFS clients.
+- `minitrue/backup` — Storage for local snapshot replication.
 
 Separating the datasets allows us to manage access permissions, sharing protocols, snapshots, and retention policies independently.
 
