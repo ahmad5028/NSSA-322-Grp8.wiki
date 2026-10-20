@@ -24,7 +24,42 @@ The additional disks are designated for a redundant ZFS mirror, while the operat
 
 The network configuration and disk inventory were reviewed before creating the ZFS storage pool.
 
-3. Activity 1 – ZFS Pool and Datasets
+## Activity 1 — ZFS Pool and Dataset Configuration
+
+We created a ZFS storage pool named `tank` on the dedicated TrueNAS SCALE 25.10 appliance.
+
+**Storage configuration:**
+
+- Pool name: `tank`
+- VDEV layout: Two-disk mirror
+- Data disks: Two 20 GiB virtual disks
+- Pool status: ONLINE
+- Compression: LZ4
+- Encryption: Disabled for the lab
+
+**Why we chose a mirror instead of RAIDZ1**
+
+A two-disk mirror provides redundancy by storing the same data on both disks. If one data disk fails, the pool can continue operating using the surviving disk. A RAIDZ1 layout generally requires at least three disks, so a mirror was the suitable redundant configuration for the two data disks available in this lab.
+
+The mirror provides approximately one disk's usable capacity instead of the combined capacity of both disks. This is a deliberate trade-off for fault tolerance. A mirror does not protect against accidental deletion, corruption replicated to both disks, or loss of the entire storage appliance.
+
+**Dataset design**
+
+We created three child datasets:
+
+- `tank/dept` — Departmental storage for Windows SMB sharing.
+- `tank/linux` — Storage for Linux NFS clients.
+- `tank/backup` — Storage for local snapshot replication.
+
+Separating the datasets allows us to manage access permissions, sharing protocols, snapshots, and retention policies independently.
+
+We did not share the ZFS pool root dataset because doing so would complicate permissions and storage management.
+
+**Figure 2 — Pool Topology and Datasets**
+
+[Insert pool topology and dataset screenshots with caption here.]
+
+
 4. Activity 2 – Active Directory, SMB and NFS
 5. Activity 3 – Snapshots, Replication and Recovery
 6. Activity 4 – Cronicle Automation
