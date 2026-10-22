@@ -7,7 +7,7 @@
 ---
 
 # Activity 0: Infrastructure Review & VM Provisioning
-
+ 
 ## Overview
 
 Lab 2 extended the Group 8 hybrid infrastructure from Lab 1 by adding **Zabbix** for system monitoring and **Graylog** for centralized logging. These services provide visibility into Linux resource usage, Windows security events, and operational problems across the environment.
