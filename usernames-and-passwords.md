@@ -50,19 +50,32 @@ IDM user password: student@123
 
 LAB 2: 
 
+
 ## Zabbix Web Interface
+
 Username: Admin
+
 Password: zabbix
 
+
 ##Zabbix MariaDB Database
+
 Username: zabbix
+
 Password: Zabbix@Database
 
+
 ##Graylog Web Interface
+
 Username: admin
+
 Password: Group8@Admin
+
 Server: 192.168.20.103
 
+
 ##OpenSearch
+
 Username: admin
+
 Password: Group8@OpenSearch2026!
