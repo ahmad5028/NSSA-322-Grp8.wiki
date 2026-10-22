@@ -4,7 +4,7 @@
 
 <img width="940" height="662" alt="Screenshot 2026-10-21 at 10 16 41 PM" src="https://github.com/user-attachments/assets/c3af03a8-280e-4500-9d79-6fe41cf524dc" />
  
- 
+
 ---
 
 # Activity 0: Infrastructure Review & VM Provisioning
