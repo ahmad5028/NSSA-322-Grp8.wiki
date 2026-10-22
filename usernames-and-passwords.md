@@ -58,14 +58,14 @@ Username: Admin
 Password: zabbix
 
 
-##Zabbix MariaDB Database
+## Zabbix MariaDB Database
 
 Username: zabbix
 
 Password: Zabbix@Database
 
 
-##Graylog Web Interface
+## Graylog Web Interface
 
 Username: admin
 
@@ -74,7 +74,7 @@ Password: Group8@Admin
 Server: 192.168.20.103
 
 
-##OpenSearch
+## OpenSearch
 
 Username: admin
 
