@@ -1,6 +1,7 @@
 # Lab 2: Observability, Monitoring & Centralized Logging
 
 **Group 8 | NSSA322 – Systems Administration II**
+<img width="959" height="689" alt="Screenshot 2026-10-21 at 10 15 06 PM" src="https://github.com/user-attachments/assets/e78ac821-eaab-460f-aef1-e7b155eec3dd" />
 
 ---
 
