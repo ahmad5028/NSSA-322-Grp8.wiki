@@ -79,3 +79,11 @@ Server: 192.168.20.103
 Username: admin
 
 Password: Group8@OpenSearch2026!
+
+
+## Active Directory Users:
+
+Username | Security Group | Password
+-- | -- | --
+`scribbler@ad.group8.test` | `scribe` | `student`
+`viewer@ad.group8.test` | `reader` | `student`
