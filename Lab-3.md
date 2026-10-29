@@ -45,7 +45,7 @@ Our datasets were:
 
 We chose a mirror because it protects against one disk failure. We used separate child datasets to manage permissions, sharing, and data protection independently. We did not share the pool root.
 
-### Figure 2 — Pool Topology and Datasets
+### Screenshot 2 — Pool Topology and Datasets
 
 <img width="937" height="549" alt="2-1" src="https://github.com/user-attachments/assets/d655b34d-740e-4bc2-bb1b-1c38bc13f5ac" />
 
@@ -61,7 +61,7 @@ We joined TrueNAS to `ad.group8.test`. Initially, DNS and Kerberos discovery fai
 
 After correcting DNS, Directory Services showed **HEALTHY**. We also verified the machine trust using `sudo wbinfo -t` and `sudo net ads testjoin`.
 
-### Figure 3 — Directory Services Healthy
+### Screenshot 3 — Directory Services Healthy
 
 <img width="1509" height="768" alt="3-1" src="https://github.com/user-attachments/assets/b0e00768-8240-4c2d-8598-7727c6348865" />
 
@@ -80,7 +80,7 @@ User | Security Group | Role
 
 The writer successfully accessed and read the test file. The reader could read the file but received **Access is denied** when attempting to create another file.
 
-### Figure 4 — SMB Writer and Reader
+### Screenshot 4 — SMB Writer and Reader
 
 <img width="986" height="522" alt="Figure4A-SMB-Writer-Success" src="https://github.com/user-attachments/assets/7e87b959-8a21-48f0-98a6-4cdd19c9ac0c" />
 
@@ -96,7 +96,7 @@ We also configured a persistent mount through `/etc/fstab` using `_netdev`.
 
 An initial write test returned `Permission denied` because the dataset was root-owned. We addressed this through NFS dataset ownership and permissions.
 
-### Figure 5 — NFS Client Mount 
+### Screenshot 5 — NFS Client Mount 
 
 <img width="682" height="463" alt="Figure5-NFS-Client-Mount" src="https://github.com/user-attachments/assets/c6348600-a15f-458d-b648-5bc8005da6e7" />
 
@@ -110,7 +110,7 @@ We configured an hourly snapshot task for `minitrue/dept` and created a manual s
 
 This provides point-in-time protection against accidental file deletion or modification.
 
-### Figure 6 — Snapshot Task and Snapshot List
+### Screenshot 6 — Snapshot Task and Snapshot List
 
 <img width="810" height="221" alt="Figure6A-Snapshot-Task" src="https://github.com/user-attachments/assets/42fc17fc-5489-4f4c-adb7-50c178b6adfd" />
 
@@ -124,7 +124,7 @@ We configured a local replication task named `dept local replication` from `mini
 
 The task reported `**SUCCESS**`, and the destination contained replicated snapshots.
 
-### Figure 7 — Replication Task Status
+### Screenshot 7 — Replication Task Status
 
 <img width="624" height="175" alt="Figure7A-Replication-Success" src="https://github.com/user-attachments/assets/ce537f99-5a73-43b1-bcdd-21a7b6882b52" />
 
@@ -138,7 +138,7 @@ We created `recovery-test.txt` containing `file for snapshot`, deleted it from t
 
 We then recovered the file from the ZFS snapshot and verified that its original contents were restored.
 
-### Figure 8 — File Recovery
+### Screenshot 8 — File Recovery
 
 <img width="979" height="516" alt="Figure8AA-Before-Deletion" src="https://github.com/user-attachments/assets/cc39f55c-411d-4168-b4ad-a1e395129fcf" />
 
@@ -154,7 +154,7 @@ We added TrueNAS (`192.168.20.20`) to our existing Zabbix environment as an enab
 
 This provides network-availability monitoring without installing a separate Zabbix agent on TrueNAS.
 
-### Figure 9 — Observability Hook
+### Screenshot 9 — Observability Hook
 
 <img width="1320" height="195" alt="Figure9B-TrueNAS-ICMP-Data" src="https://github.com/user-attachments/assets/2915cbdf-dea0-40e0-8c2f-58c70fec37e8" />
 
@@ -172,7 +172,7 @@ After troubleshooting the initial installation and job failures, the job ran suc
 
 `PASS: NFS share mounted, and canary file found.`
 
-### Figure 10 — Cronicle Job
+### Screenshot 10 — Cronicle Job
 
 <img width="771" height="756" alt="10A1" src="https://github.com/user-attachments/assets/e5b9cca2-4ec9-44fd-9730-4b81ee879dcc" />
 
