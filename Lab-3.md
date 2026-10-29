@@ -6,7 +6,7 @@ For this lab, we deployed TrueNAS SCALE 25.10 for shared storage and Cronicle fo
 
 ## Architecture
 
-[Insert updated Lab 3 architecture diagram here.]
+<img width="1608" height="910" alt="image" src="https://github.com/user-attachments/assets/aa29f489-fd54-4b5b-9dba-6a5d440e4514" />
 
 Our environment connects the Windows AD domain to TrueNAS for authentication. Windows clients use SMB, Linux clients use NFS, snapshots protect the departmental dataset, and local replication copies snapshots to the backup dataset. Zabbix monitors NAS availability, while Cronicle checks NFS access.
 
