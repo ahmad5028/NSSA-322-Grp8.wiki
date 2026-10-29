@@ -257,16 +257,3 @@ TrueNAS should handle ZFS snapshots and replication because those are native sto
 ## Conclusion
 
 We built a working enterprise storage environment using TrueNAS, Active Directory, SMB, NFS, ZFS snapshots, replication, Zabbix, and Cronicle. We also tested file permissions, recovered deleted data, and verified automated storage health checks.
-
-## Group Contributions
-
-- **Abdulrahman:** Activity 0 + 3 + 4
-- **Ahmad:** Activity 0 + 2 + 4
-- **Yousuf:** Activity 0 + 1 + 4
-
-## References
-
-- TrueNAS 25.10 Documentation: https://www.truenas.com/docs/scale/25.10
-- TrueNAS SMB Documentation: https://www.truenas.com/docs/scale/25.10/scaletutorials/shares/smb/
-- Cronicle GitHub: https://github.com/jhuckaby/Cronicle
-- Cronicle Setup: https://github.com/jhuckaby/Cronicle/blob/master/docs/Setup.md
