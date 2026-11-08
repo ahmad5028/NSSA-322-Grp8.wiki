@@ -91,4 +91,5 @@ Username | Security Group | Password
 ## TrueNAS Storage
 
 Username: truenas_admin
+
 Password: student
