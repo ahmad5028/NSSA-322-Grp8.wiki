@@ -87,3 +87,8 @@ Username | Security Group | Password
 -- | -- | --
 `scribbler@ad.group8.test` | `scribe` | `student`
 `viewer@ad.group8.test` | `reader` | `student`
+
+## TrueNAS Storage
+
+Username: truenas_admin
+Password: student
