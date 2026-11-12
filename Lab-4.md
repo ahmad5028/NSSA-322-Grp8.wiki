@@ -27,3 +27,11 @@ Activty 1 images
 <img width="959" height="599" alt="image" src="https://github.com/user-attachments/assets/be9c5a42-51ac-4d6d-b657-cb4f1a10f6f6" />
 
 
+Activity 2 
+
+
+<img width="959" height="599" alt="image" src="https://github.com/user-attachments/assets/3bb9ebbe-f203-45f6-bc98-1b2a930ce7a4" />
+<img width="1918" height="1198" alt="image" src="https://github.com/user-attachments/assets/ca3cc6c7-a596-47e0-a49c-9abe32bd0ad0" />
+<img width="1918" height="1198" alt="image" src="https://github.com/user-attachments/assets/e12b20eb-4ed1-4710-8587-fcca09f98384" />
+<img width="959" height="599" alt="image" src="https://github.com/user-attachments/assets/09a9f18e-1543-4056-8fa1-19be90e9db35" />
+<img width="959" height="599" alt="image" src="https://github.com/user-attachments/assets/cab8a3cc-440b-4624-9ebb-18ee462dfc70" />
