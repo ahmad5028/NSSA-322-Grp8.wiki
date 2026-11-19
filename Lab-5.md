@@ -1,4 +1,4 @@
-# NSSA 322 — Lab 5: Email Services 
+# NSSA 322 — Lab 5: Email Services   
  
   
 ## 1. Introduction
