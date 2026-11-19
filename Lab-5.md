@@ -385,29 +385,8 @@ Resolution: We corrected port 587's Zabbix item and enabled the zabbix_can_netwo
 
 Lesson: When a port works from a terminal but fails from a monitoring application, check the application's configuration and SELinux context rather than changing the mail server immediately.
 
-## 11. Individual Contributions
 
-> Verify this section with your group before submission. The names are known, but the exact division of work has not been independently confirmed.
-
-Member
-
-Work completed
-
-Yousuf Majwal
-
-[Confirm personal work and evidence collected]
-
-Ahmad Nabil Ahmadi
-
-[Confirm DNS, mailbox, installation, or other actual contributions]
-
-[Third member, if any]
-
-[Confirm tasks completed]
-
-We cooperated on testing, troubleshooting, and documenting the email environment. Each member should review the final page and confirm their own contribution.
-
-## 12. Conclusion
+## 11. Conclusion
 
 In Lab 5, we configured an internal email system for Group 8 using iRedMail on Rocky Linux. We created mailboxes, tested Roundcube and Thunderbird, published SPF and DKIM DNS records, verified encrypted mail connections, and checked the anti-spam services. We also resolved SELinux and Zabbix configuration issues and finished with successful monitoring results for SMTP port 25, submission port 587, and IMAPS port 993.
 
