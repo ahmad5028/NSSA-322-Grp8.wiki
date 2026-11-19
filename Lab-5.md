@@ -1,6 +1,6 @@
 # NSSA 322 — Lab 5: Email Services
  
-  
+ 
 ## 1. Introduction
 
 In this lab, we set up an email server using iRedMail on Rocky Linux. We created two mailboxes, sent messages through Roundcube and Thunderbird, configured DNS records, and tested secure SMTP and IMAP connections. We also checked anti-spam services and monitored the mail server using Zabbix.
