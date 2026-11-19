@@ -93,3 +93,33 @@ Username | Security Group | Password
 Username: truenas_admin
 
 Password: student
+
+
+# Lab 5 — Group 8 Credentials
+
+## Email Accounts
+
+| Account | Username | Password |
+|---|---|---|
+| Mailbox 1 | yousuf@group8.test | Yousuf@27 |
+| Mailbox 2 | ahmad@group8.test | Ahmad@27 |
+| iRedAdmin | postmaster@group8.test | redmail@admin |
+
+## Database Credentials
+
+| Service | Username | Password |
+|---|---|---|
+| MariaDB | root | group8.redmail |
+
+## Server Information
+
+| Setting | Value |
+|---|---|
+| Mail Hostname | mail.group8.test |
+| Mail Server IP | 192.168.20.102 |
+| Mail Domain | group8.test |
+| DNS Server | 192.168.10.10 |
+| SMTP Submission | 587 |
+| IMAPS | 993 |
+| SMTP | 25 |
+
