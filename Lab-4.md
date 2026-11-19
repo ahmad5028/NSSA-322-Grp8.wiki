@@ -1,11 +1,11 @@
 # NSSA 322 — Lab 4
 ## Group 8 | System Monitoring, Alerting, and Log Analysis
 
-**Course:** NSSA 322  
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/e1d8c0ae-886d-49e5-b45f-fa1df1010498" />
+
 **Lab:** 4  
 **Group:** 8  
 **Tools:** Zabbix, Graylog, BookStack  
-**Documentation:** GitHub Wiki  
 
 ---
 
