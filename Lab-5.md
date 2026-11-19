@@ -7,7 +7,7 @@ In this lab, we set up an email server using iRedMail on Rocky Linux. We created
 
 The goal was to understand how an email system works, from sending a message to delivering it to another mailbox.
 
-## 2. Network and Server Information
+## 2. Network and Server Information 
 
 Component
 
