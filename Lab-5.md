@@ -1,14 +1,5 @@
 # NSSA 322 — Lab 5: Email Services
 
-Course: NSSA 322 — Systems Administration II  
-
-Group: 8  
-
-Lab dates: November 17–19, 2026  
-
-Members: Yousuf Majwal, Ahmad Nabil Ahmadi, [add any other group members]  
-
-Lab environment: RIT Remote Laboratory Emulation System (RLES)
 
 ## 1. Introduction
 
