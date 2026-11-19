@@ -136,9 +136,8 @@ dig @192.168.10.10 mail.group8.test A
 dig @192.168.10.10 group8.test MX
 ```
 
-### Figure 1 — Host and MX
-
-![Figure 1 — Host and MX](images/figure-1-host-mx.png)
+### Figure 1
+<img width="1566" height="864" alt="image" src="https://github.com/user-attachments/assets/8655052d-fb68-4612-91bd-53bec0036660" />
 
 Figure 1. Mail hostname, date, and DNS A/MX lookup results for Group 8. Insert the actual terminal/DNS screenshot.
 
@@ -157,13 +156,13 @@ sudo ss -lntp | grep -E ':(25|587|993|80|443)\b'
 
 ### Figure 2 — iRedMail Services
 
-![Figure 2 — iRedMail Services](images/figure-2-iredmail-services.png)
+<img width="1344" height="402" alt="image" src="https://github.com/user-attachments/assets/d814d50b-7b60-435f-a2ee-0a97cd13f1d3" />
 
 Figure 2. Mail services and listening ports on `mail.group8.test`.
 
 ### Figure 3 — iRedAdmin Login
 
-![Figure 3 — iRedAdmin Login](images/figure-3-iredadmin-login.png)
+<img width="1000" height="770" alt="Screenshot 2026-11-17 at 5 25 59 PM" src="https://github.com/user-attachments/assets/61c44a18-1e6e-4721-bc00-b96d59e304e1" />
 
 Figure 3. iRedAdmin web interface accessible on the Group 8 mail server. Passwords are hidden.
 
@@ -173,7 +172,10 @@ We created two mailboxes, yousuf@group8.test and ahmad@group8.test, and used Rou
 
 ### Figure 4 — Roundcube Round-Trip
 
-![Figure 4 — Roundcube Round-Trip](images/figure-4-roundcube.png)
+<img width="1496" height="1554" alt="image" src="https://github.com/user-attachments/assets/157ed8d9-7be6-4628-81ee-93fa1e8574b3" />
+
+<img width="1500" height="1550" alt="image" src="https://github.com/user-attachments/assets/08b7b62b-ee91-4377-8864-1d032c2746ff" />
+
 
 Figure 4. Roundcube test message and reply between Group 8 mailboxes. Include both directions of the exchange in the uploaded evidence.
 
@@ -227,15 +229,13 @@ We sent test messages using Thunderbird. We also encountered a certificate trust
 
 ### Figure 5 — Linux Client
 
-![Figure 5 — Linux Client](images/figure-5-linux-client.png)
+<img width="1772" height="1548" alt="image" src="https://github.com/user-attachments/assets/b93d423d-a673-45c8-b78a-f9e17eade9d8" />
+
+<img width="944" height="772" alt="Screenshot 2026-11-17 at 8 19 50 PM" src="https://github.com/user-attachments/assets/99cabaff-8aee-44a3-a79f-11a8afb735cc" />
+
 
 Figure 5. Linux Thunderbird account settings and evidence of a sent or received message.
 
-### Figure 6 — Windows Client
-
-![Figure 6 — Windows Client](images/figure-6-windows-client.png)
-
-Figure 6. Windows Thunderbird account settings and evidence of a cross-client message.
 
 ### TLS Verification
 
@@ -248,11 +248,7 @@ openssl s_client -connect mail.group8.test:993 -servername mail.group8.test
 
 These tests show the certificate and TLS negotiation for submission and IMAPS. The name in the certificate should match mail.group8.test. A self-signed certificate may cause a trust warning even when its hostname is correct.
 
-### Figure 7 — TLS on 587 and 993
 
-![Figure 7 — TLS on 587 and 993](images/figure-7-tls.png)
-
-Figure 7. OpenSSL or certificate-viewer output showing TLS for both SMTP submission (587) and IMAPS (993). Verify that both outputs are visible in your actual screenshot(s).
 
 ## 8. Activity 4 — DNS Policy, Anti-Spam, and Observability
 
@@ -294,11 +290,6 @@ We checked Amavis and ClamAV on the Rocky Linux mail server. Amavis initially en
 
 We also confirmed that ClamAV's clamd@amavisd service was running and that the Amavis configuration included SpamAssassin filtering thresholds. These service checks verify configuration and process availability; we did not record a GTUBE spam-detection test.
 
-### Figure 8 — SPF and DKIM
-
-![Figure 8 — SPF and DKIM](images/figure-8-spf-dkim.png)
-
-Figure 8. SPF and DKIM DNS queries, including the DKIM public key published in DNS or the `showkeys` output.
 
 ### 8.4 Zabbix Monitoring
 
@@ -326,7 +317,7 @@ In these simple TCP checks, 1 means Zabbix could connect to the port. This confi
 
 ### Figure 9 — Observability Hook
 
-![Figure 9 — Observability Hook](images/figure-9-zabbix.png)
+<img width="3022" height="1656" alt="image" src="https://github.com/user-attachments/assets/b48c501a-3f9c-4f41-8fe3-fd42747f4b48" />
 
 Figure 9. Zabbix Latest data for Group8 Mail Server showing successful TCP port checks for SMTP 25, submission 587, and IMAPS 993; each displays `1`.
 
