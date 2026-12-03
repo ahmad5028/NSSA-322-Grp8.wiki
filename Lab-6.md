@@ -1,4 +1,4 @@
-# Lab 6 — Automation, Containers, and Resilience
+# Automation, Containers, and Resilience
 
 For Lab 6, we extended our existing infrastructure from Labs 1–5 by adding automated administration, containerized services, and a tested backup-and-recovery process.
 
