@@ -66,7 +66,7 @@ All three hosts returned SUCCESS with ping: pong.
 
 This confirmed that Ansible could communicate with the managed Linux systems and execute commands remotely.
 
-### Figure 2 — Ansible Ping
+### Figure 2: Ansible Ping
 
 <img width="661" height="462" alt="Figure2-Ansible-Ping" src="https://github.com/user-attachments/assets/fea872d9-c6d4-4015-ab2b-0df1be3f33b1" />
 
@@ -96,7 +96,7 @@ The results confirmed:
 
 The play recap showed three successful tasks per host, with zero unreachable hosts and zero failed tasks.
 
-### Figure 3 — Playbook Run
+### Figure 3: Playbook Run
 
 <img width="763" height="474" alt="Figure3A-Ansible-Playbook" src="https://github.com/user-attachments/assets/05cda00b-a7fa-4311-9af9-d0e4f87b7264" />
 
@@ -142,7 +142,7 @@ We also verified the container using:
 
 Podman showed the running container whoami-lab6, with port mapping 127.0.0.1:8088->80/tcp.
 
-### Figure 4 — Quadlet Unit
+### Figure 4: Quadlet Unit
 
 <img width="716" height="489" alt="Figure4A-Quadlet-File" src="https://github.com/user-attachments/assets/98a55738-0fb4-42a6-80d5-457ebe1915ed" />
 
@@ -180,7 +180,7 @@ The response included the whoami container's request information and forwarded H
 
 The -k flag was used for lab certificate testing and bypassed certificate trust verification.
 
-### Figure 5 — Proxied Container
+### Figure 5: Proxied Container
 
 <img width="673" height="551" alt="Figure5-Proxied-Container" src="https://github.com/user-attachments/assets/6c2ce4a2-be0d-4043-a585-3eb672cfa751" />
 
@@ -231,7 +231,7 @@ The repository displayed snapshots associated with web.group8.test, including:
 
 A backup run completed successfully and saved another snapshot.
 
-### Figure 6 — restic Snapshot
+### Figure 6: restic Snapshot
 
 <img width="836" height="460" alt="Figure6-Restic-Snapshot" src="https://github.com/user-attachments/assets/c8eb920a-bd9b-4710-9530-5210e9d15979" />
 
@@ -263,7 +263,7 @@ We confirmed that it contained the original recovery-test text.
 
 Finally, we copied the recovered canary back to its original location and verified the contents again.
 
-### Figure 7 — Restore Drill
+### Figure 7: Restore Drill
 
 <img width="717" height="399" alt="Figure7A-Canary-Before-Deletion" src="https://github.com/user-attachments/assets/3ef8bac4-a54c-43cb-a4c3-a30adbf3abbe" />
 
@@ -301,7 +301,7 @@ We also manually triggered the backup service to verify that the scheduled comma
 
 The systemd journal showed that restic processed the test dataset, saved a new snapshot, and exited successfully.
 
-### Figure 8 — Scheduled Backup
+### Figure 8: Scheduled Backup
 
 <img width="1071" height="449" alt="Figure8-Scheduled-Backup" src="https://github.com/user-attachments/assets/1e5e8b53-24d8-4405-9df7-4fe9af83c105" />
 
@@ -344,7 +344,7 @@ The intended failure-alert condition is:
 
 The supplied evidence confirms healthy monitoring. The failure trigger should be verified as saved and enabled separately before claiming that alerting was fully tested.
 
-### Figure 9 — Observability Hook
+### Figure 9: Observability Hook
 
 <img width="1596" height="749" alt="Figure9-Zabbix-Backup-Monitoring" src="https://github.com/user-attachments/assets/846c1358-efbf-48ed-8d0f-7d4f51099615" />
 
@@ -369,7 +369,7 @@ The architecture includes:
 * Podman and Quadlet container management.
 * Encrypted restic backups and Zabbix backup-health monitoring.
 
-### Figure 10 — Semester Architecture Diagram
+### Figure 10: Semester Architecture Diagram
 
 <img width="1752" height="897" alt="sys arch" src="https://github.com/user-attachments/assets/5542910c-e506-431a-92e6-1be76bbb8f1d" />
 
@@ -469,7 +469,7 @@ Verification: The script returned 1, and Zabbix eventually collected and display
 
 Lesson learned: Debugging a monitoring script requires checking the values returned by its commands, not only the service's overall status.
 
-<h2><span>Configuration and Commands</span></h2><h3><span>10.1 Ansible Inventory</span></h3>
+<h1><span>Configuration and Commands</span></h1><h3><span>Ansible Inventory</span></h3>
 <pre><code><span>[monitoring]
 zabbix ansible_host=192.168.20.100 ansible_user=student service_to_check=zabbix-server
 
