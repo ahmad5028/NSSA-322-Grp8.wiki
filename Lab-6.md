@@ -477,8 +477,7 @@ zabbix ansible_host=192.168.20.100 ansible_user=student service_to_check=zabbix-
 iredmail ansible_host=192.168.20.102 ansible_user=student service_to_check=postfix
 
 [logging_clients]
-sentinel ansible_host=192.168.20.103 ansible_user=student service_to_check=rsyslog</span></code></pre>
-<h3><span>Ansible Playbook</span></h3><pre><code><span>---
+sentinel ansible_host=192.168.20.103 ansible_user=student service_to_check=rsyslog</span></code></pre><h3><span>Ansible Playbook</span></h3><pre><code><span>---
 - name: Service Health Check
   hosts: all
   gather_facts: false
@@ -503,7 +502,8 @@ sentinel ansible_host=192.168.20.103 ansible_user=student service_to_check=rsysl
         that:
           - service_result.stdout == "active"
         fail_msg: "{{ service_to_check }} is not active on {{ inventory_hostname }}"
-        success_msg: "{{ service_to_check }} is active on {{ inventory_hostname }}"</span></code></pre><h3><span>Podman Quadlet Configuration</span></h3><p><span>File: </span><code><span>/etc/containers/systemd/whoami.container</span></code></p><pre><code><span>[Unit]
+        success_msg: "{{ service_to_check }} is active on {{ inventory_hostname }}"</span></code></pre>
+<h3><span>Podman Quadlet Configuration</span></h3><p><span>File: </span><code><span>/etc/containers/systemd/whoami.container</span></code></p><pre><code><span>[Unit]
 Description=L6 whoami container
 Wants=network-online.target
 After=network-online.target
